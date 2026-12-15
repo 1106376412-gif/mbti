@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="四维 MBTI 趣味自测：28 道题，约 4 分钟，完全免费、无广告、无需登录。所有计算都在浏览器本地完成。">
+<meta name="theme-color" content="#f4f1ea">
+<title>四维 · MBTI 趣味自测</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f5b49'/%3E%3Crect x='14' y='14' width='15' height='15' rx='3' fill='%23f4f1ea'/%3E%3Crect x='35' y='14' width='15' height='15' rx='3' fill='%23f4f1ea' opacity='.5'/%3E%3Crect x='14' y='35' width='15' height='15' rx='3' fill='%23f4f1ea' opacity='.5'/%3E%3Crect x='35' y='35' width='15' height='15' rx='3' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --surface: rgba(253, 252, 248, .76);
+    --surface-strong: rgba(253, 252, 248, .95);
+    --ink: #1e2622;
+    --ink-soft: #4c5751;
+    --muted: #626c65;
+    --line: rgba(30, 38, 34, .11);
+    --line-strong: rgba(30, 38, 34, .23);
+    --accent: #2f5b49;
+    --accent-deep: #234536;
+    --accent-mute: #c8d5cb;
+    --warm: #b86c4a;
+    --warm-soft: #f6e7dc;
+    --warm-ink: #70402b;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { min-width: 320px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    background:
+      radial-gradient(72rem 46rem at 98% -8%, rgba(195, 213, 200, .58), transparent 64%),
+      radial-gradient(58rem 40rem at -8% 106%, rgba(232, 209, 188, .48), transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection { background: rgba(47, 91, 73, .2); }
+  button, summary, label { -webkit-tap-highlight-color: transparent; }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4.8vw, 56px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: clamp(18px, 2.6vw, 30px) 0 8px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    display: grid;
+    grid-template-columns: repeat(2, 6px);
+    gap: 2px;
+    padding: 6px;
+    flex: 0 0 auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: rgba(253, 252, 248, .45);
+  }
+  .brand-mark i { display: block; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent-mute); }
+  .brand-mark i:nth-child(1), .brand-mark i:nth-child(4) { background: var(--accent); }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--ink); white-space: nowrap; }
+  .brand-sep { width: 1px; height: 14px; flex: 0 0 auto; background: var(--line-strong); }
+  .brand-tag { font-size: 11.5px; letter-spacing: .05em; color: var(--muted); white-space: nowrap; }
+  .header-note { margin: 0; font-size: 11.5px; line-height: 1.4; letter-spacing: .04em; color: #4f5a53; white-space: nowrap; }
+
+  /* ---------- 主体与屏幕 ---------- */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(20px, 4vh, 40px) 0 clamp(30px, 5vh, 54px);
+  }
+  .screen { width: 100%; animation: screen-in .42s var(--ease) both; }
+  @keyframes screen-in {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .14em;
+    color: var(--ink-soft);
+  }
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--warm);
+    box-shadow: 0 0 0 4px rgba(184, 108, 74, .12);
+  }
+
+  /* ---------- 首页 ---------- */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+    gap: clamp(32px, 6vw, 86px);
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .intro h1 {
+    margin: 0 0 clamp(20px, 3vw, 28px);
+    font-size: clamp(50px, 8vw, 94px);
+    font-weight: 650;
+    line-height: 1.09;
+    letter-spacing: -.045em;
+    color: var(--ink);
+  }
+  .intro h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+  .lede {
+    margin: 0 0 clamp(26px, 4vh, 36px);
+    max-width: 33em;
+    font-size: clamp(15.5px, 1.7vw, 17.5px);
+    line-height: 1.9;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .hero-meta { font-size: 12px; line-height: 1.5; letter-spacing: .05em; color: var(--muted); }
+  .intro-note {
+    margin: clamp(28px, 4.5vh, 42px) 0 0;
+    max-width: 35em;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .dimension-card {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 350px);
+    overflow: hidden;
+    padding: 28px 26px 23px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 34px 70px -54px rgba(30, 38, 34, .48);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .card-watermark {
+    position: absolute;
+    top: -28px;
+    right: 8px;
+    font-family: var(--serif);
+    font-size: 142px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.08em;
+    color: rgba(47, 91, 73, .065);
+    pointer-events: none;
+    user-select: none;
+  }
+  .card-kicker {
+    position: relative;
+    margin: 0 0 9px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .2em;
+    color: var(--muted);
+  }
+  .dim-pairs { position: relative; margin: 0; padding: 0; list-style: none; }
+  .dim-pairs li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .dim-pairs li:last-child { border-bottom: 0; }
+  .pair { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .pair b { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1; color: var(--accent); }
+  .pair span { font-size: 12.5px; letter-spacing: .02em; white-space: nowrap; }
+  .pair-rule { flex: 1; min-width: 14px; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+  .card-note {
+    position: relative;
+    margin: 7px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* ---------- 按钮 ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    min-height: 50px;
+    padding: 0 25px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease), opacity .2s var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+  .btn-primary { background: var(--ink); color: #fbfaf6; box-shadow: 0 14px 28px -20px rgba(30, 38, 34, .85); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-primary:disabled { background: #c8cbc5; color: #fbfaf6; box-shadow: none; opacity: .68; cursor: not-allowed; transform: none; }
+  .btn-ghost { border-color: var(--line-strong); color: var(--ink-soft); background: rgba(253, 252, 248, .28); }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); background: rgba(253, 252, 248, .72); }
+  .btn-ghost:disabled { border-color: var(--line); opacity: .35; cursor: not-allowed; transform: none; }
+  .btn-arrow { font-size: 1.05em; line-height: 1; transition: transform .2s var(--ease); }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* ---------- 答题 ---------- */
+  .quiz { max-width: 860px; margin: 0 auto; }
+  .quiz-card {
+    padding: clamp(18px, 4.5vw, 46px);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--surface);
+    box-shadow: 0 40px 90px -66px rgba(30, 38, 34, .55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .progress-meta strong { color: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .meta-sep { margin: 0 3px; color: var(--line-strong); }
+  .progress-track {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(30, 38, 34, .09);
+  }
+  .progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width .45s var(--ease);
+  }
+  .question-panel { padding-top: clamp(36px, 7vh, 62px); }
+  .question-panel.is-entering { animation: question-in .34s var(--ease) both; }
+  @keyframes question-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .question-kicker {
+    margin: 0 0 13px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .18em;
+    color: var(--muted);
+  }
+  #questionText {
+    margin: 0 0 clamp(26px, 5vh, 40px);
+    max-width: 22em;
+    font-size: clamp(23px, 3.1vw, 33px);
+    font-weight: 600;
+    line-height: 1.52;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(244, 241, 234, .62);
+  }
+  .option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px 2px 13px;
+    border-radius: 15px;
+    color: var(--ink-soft);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .option:hover { background: rgba(253, 252, 248, .74); color: var(--ink); }
+  .option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .option-dot {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(253, 252, 248, .8);
+    transition: border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease);
+  }
+  .option-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbfaf6;
+    transform: scale(0);
+    transition: transform .18s var(--ease);
+  }
+  .option:hover .option-dot { border-color: var(--accent); transform: translateY(-1px); }
+  .option-label {
+    font-size: clamp(11px, 2.8vw, 13px);
+    line-height: 1.2;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .option input:checked + .option-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px rgba(47, 91, 73, .12); }
+  .option input:checked + .option-dot::after { transform: scale(1); }
+  .option input:checked ~ .option-label { color: var(--ink); font-weight: 600; }
+  .option:has(input:checked) { background: var(--surface-strong); color: var(--ink); box-shadow: 0 12px 24px -20px rgba(30, 38, 34, .65); }
+  .option input:focus-visible + .option-dot { outline: 2px solid var(--warm); outline-offset: 4px; }
+  .answer-hint {
+    min-height: 1.6em;
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    transition: color .18s var(--ease);
+  }
+  .answer-hint.is-ready { color: var(--accent); }
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: clamp(30px, 5vh, 46px);
+  }
+
+  /* ---------- 结果 ---------- */
+  .result { max-width: 900px; margin: 0 auto; }
+  .result .eyebrow { margin-bottom: 15px; }
+  .result-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px clamp(18px, 3vw, 34px);
+    margin: 0;
+    color: var(--ink);
+  }
+  .type-letters {
+    display: inline-block;
+    padding-right: .06em;
+    font-family: var(--serif);
+    font-size: clamp(64px, 12vw, 132px);
+    font-weight: 700;
+    line-height: .83;
+    letter-spacing: .015em;
+    color: var(--ink);
+  }
+  .type-name { font-size: clamp(22px, 3.4vw, 34px); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
+  .type-code { margin: 15px 0 0; font-size: 12px; line-height: 1.6; letter-spacing: .08em; color: var(--muted); }
+  .type-desc {
+    max-width: 46em;
+    margin: 24px 0 0;
+    font-size: clamp(15.5px, 1.7vw, 17px);
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  .tie-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 28px;
+    padding: 17px 19px;
+    border: 1px solid rgba(184, 108, 74, .18);
+    border-radius: 18px;
+    background: var(--warm-soft);
+  }
+  .tie-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: rgba(184, 108, 74, .14);
+    color: var(--warm);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .tie-copy { min-width: 0; }
+  .tie-title { margin: 1px 0 3px; font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--warm-ink); letter-spacing: .01em; }
+  .tie-text { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--warm-ink); text-wrap: pretty; }
+
+  .result-panel {
+    margin-top: 32px;
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 30px 80px -64px rgba(30, 38, 34, .45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 8px; }
+  .panel-head h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; color: var(--ink); }
+  .panel-head p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .dim-result { padding: 22px 0 20px; border-top: 1px solid var(--line); }
+  .dim-result:first-child { margin-top: 12px; }
+  .dim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .dim-head h3 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: .02em; color: var(--ink); }
+  .dim-badge {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--warm-soft);
+    color: var(--warm-ink);
+    font-size: 10.5px;
+    line-height: 1.35;
+    letter-spacing: .03em;
+    white-space: nowrap;
+  }
+  .dim-track {
+    display: flex;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(30, 38, 34, .08);
+  }
+  .dim-seg {
+    display: block;
+    height: 100%;
+    background: #d8dfd8;
+    transition: width .55s var(--ease);
+  }
+  .dim-seg.is-lead { background: linear-gradient(90deg, var(--accent), #46715d); }
+  .dim-result.is-tie .dim-seg.is-lead { background: var(--accent-mute); }
+  .dim-ends { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .dim-end { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; }
+  .dim-end.right { justify-content: flex-end; }
+  .dim-end-name { letter-spacing: .01em; }
+  .dim-end-name b { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+  .dim-end strong { font-size: 15px; font-weight: 700; line-height: 1; letter-spacing: -.01em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .dim-end.is-lead { color: var(--ink); }
+  .dim-end.is-lead .dim-end-name b { color: var(--accent-deep); }
+  .dim-end.is-lead strong { font-size: 17px; color: var(--accent); }
+
+  .result-note { max-width: 48em; margin: 18px 0 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+  .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
+  .method { margin-top: 28px; padding-top: 17px; border-top: 1px solid var(--line); }
+  .method summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+  }
+  .method summary::-webkit-details-marker { display: none; }
+  .method summary::before { content: "+"; width: 11px; color: var(--warm); font-size: 15px; font-weight: 400; line-height: 1; text-align: center; }
+  .method[open] summary::before { content: "−"; }
+  .method summary:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
+  .method p { max-width: 54em; margin: 11px 0 0; font-size: 12px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+
+  /* ---------- 页脚 ---------- */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px 18px;
+    padding: 17px 0 24px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #555f58;
+  }
+  .site-footer p { margin: 0; }
+  .footer-meta { letter-spacing: .02em; }
+
+  .noscript {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    z-index: 10;
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #fbfaf6;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* ---------- 适配 ---------- */
+  @media (max-width: 860px) {
+    .stage { align-items: flex-start; }
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .dimension-card { justify-self: start; width: min(100%, 420px); }
+  }
+  @media (max-width: 700px) {
+    .header-note { display: none; }
+    .site-header { padding-top: 20px; }
+    .stage { padding-top: 14px; padding-bottom: 34px; }
+    .intro { gap: 30px; }
+    .intro h1 { letter-spacing: -.04em; }
+    .quiz-card { border-radius: 26px; }
+    .result-panel { border-radius: 24px; }
+    .quiz-nav .btn { flex: 1; padding-right: 14px; padding-left: 14px; }
+  }
+  @media (max-width: 380px) {
+    .quiz-card { padding: 18px; border-radius: 24px; }
+    .options { gap: 2px; padding: 6px; border-radius: 18px; }
+    .option { gap: 8px; padding: 13px 1px 11px; border-radius: 13px; }
+    .option-dot { width: 20px; height: 20px; }
+    .dimension-card { padding: 23px 20px 20px; border-radius: 24px; }
+    .result-panel { padding: 20px 18px; }
+    .btn { padding-right: 19px; padding-left: 19px; font-size: 14px; }
+    .quiz-nav .btn { padding-right: 12px; padding-left: 12px; }
+    .type-letters { font-size: 62px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">四维</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-tag">MBTI 趣味自测</span>
+    </div>
+    <p class="header-note">完全免费 · 无广告 · 无需登录</p>
+  </header>
+
+  <main class="stage">
+    <!-- 首页 -->
+    <section class="screen intro" id="introScreen" aria-labelledby="introTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>28 道题 · 约 4 分钟</p>
+        <h1 id="introTitle">你更常站在<br><em>哪一边？</em></h1>
+        <p class="lede">四个维度，二十八道题。没有标准答案，只记录你此刻更自然的反应。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">开始测试 <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <span class="hero-meta">完全免费 · 无需登录</span>
+        </div>
+        <p class="intro-note">这只是趣味自测，不是官方 MBTI，也不是心理诊断。答案只留在你的浏览器里，刷新后即清空。</p>
+      </div>
+
+      <aside class="dimension-card" aria-label="测试涉及的四个维度">
+        <span class="card-watermark" aria-hidden="true">28</span>
+        <p class="card-kicker">四个维度</p>
+        <ul class="dim-pairs">
+          <li><span class="pair"><b>E</b><span>外向</span></span><span class="pair-rule" aria-hidden="true"></span><span class="pair"><b>I</b><span>内向</span></span></li>
+          <li><span class="pair"><b>S</b><span>实感</span></span><span class="pair-rule" aria-hidden="true"></span><span class="pair"><b>N</b><span>直觉</span></span></li>
+          <li><span class="pair"><b>T</b><span>思考</span></span><span class="pair-rule" aria-hidden="true"></span><span class="pair"><b>F</b><span>情感</span></span></li>
+          <li><span class="pair"><b>J</b><span>计划</span></span><span class="pair-rule" aria-hidden="true"></span><span class="pair"><b>P</b><span>灵活</span></span></li>
+        </ul>
+        <p class="card-note">每题 5 个选项<br>没有对错，也不限时</p>
+      </aside>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen quiz" id="quizScreen" aria-labelledby="questionText" hidden>
+      <div class="quiz-card">
+        <div class="quiz-progress">
+          <div class="progress-meta">
+            <span>第 <strong id="questionNumber">01</strong> 题 <span class="meta-sep">/</span> 28</span>
+            <span id="answeredCount">已完成 0 / 28</span>
+          </div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" aria-valuetext="已完成 0 / 28 题">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+        </div>
+
+        <div class="question-panel" id="questionPanel">
+          <p class="question-kicker">凭第一感觉</p>
+          <h2 id="questionText" tabindex="-1"></h2>
+          <div class="options" id="options" role="radiogroup" aria-labelledby="questionText"></div>
+          <p class="answer-hint" id="answerHint" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-ghost" id="prevBtn">← 上一题</button>
+          <button type="button" class="btn btn-primary" id="nextBtn" disabled>下一题 <span class="btn-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen result" id="resultScreen" aria-labelledby="resultTitle" hidden>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>测试结果</p>
+      <h1 class="result-title" id="resultTitle" tabindex="-1">
+        <span class="type-letters" id="resultLetters"></span>
+        <span class="type-name" id="resultName"></span>
+      </h1>
+      <p class="type-code" id="resultCode"></p>
+      <p class="type-desc" id="resultDesc"></p>
+
+      <div class="tie-alert" id="tieAlert" role="status" hidden>
+        <span class="tie-mark" aria-hidden="true">≈</span>
+        <div class="tie-copy">
+          <p class="tie-title" id="tieTitle"></p>
+          <p class="tie-text" id="tieText"></p>
+        </div>
+      </div>
+
+      <section class="result-panel" aria-labelledby="dimensionsTitle">
+        <div class="panel-head">
+          <h2 id="dimensionsTitle">四个维度</h2>
+          <p>百分比表示你在每一组偏好中的倾向程度。</p>
+        </div>
+        <div id="dimensionsList"></div>
+      </section>
+
+      <p class="result-note">这只是趣味自测结果，不是官方 MBTI 类型，也不是心理诊断。倾向会随情境和状态变化。</p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="restartBtn">重新测试</button>
+      </div>
+
+      <details class="method" id="methodDetails">
+        <summary>结果是怎么算的？</summary>
+        <p>每题有 5 个选项，从“很不同意”到“很同意”依次记为 −2、−1、0、+1、+2 分。四个维度各有 7 道题，其中既有正向也有反向表述；分数会按题目方向归到相应的一侧，因此每个维度的得分在 −14 到 +14 之间。</p>
+        <p>每个维度的第一侧（E / S / T / J）百分比 = 50% + 该维度得分 ÷ 14 × 50%，另一侧取 100% 减去它，结果四舍五入到整数。</p>
+        <p>较高的一侧不超过 60% 时，会被标记为“接近平衡”。如果某维度恰好 50% 对 50%，为避免结果悬空，会暂取该维度的后一个字母（I / N / F / P）；这只是一条呈现约定，不代表你更偏向那一侧。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>这只是趣味自测，不是官方 MBTI，也不是心理诊断。</p>
+    <p class="footer-meta">全部计算在浏览器本地完成 · 不保存、不上传答案</p>
+  </footer>
+</div>
+<noscript><p class="noscript">请启用 JavaScript 后再开始测试。</p></noscript>
+
+<script>
+  "use strict";
+
+  const TOTAL = 28;
+  const MAX_DIM_SCORE = 14;
+  const NEAR_TIE_LIMIT = 60;
+
+  // a 是每组的第一个字母，b 是第二个字母。得分 > 0 倾向 a，< 0 倾向 b。
+  const DIMENSIONS = [
+    { key: "EI", label: "能量来源", a: "E", aName: "外向", b: "I", bName: "内向" },
+    { key: "SN", label: "信息获取", a: "S", aName: "实感", b: "N", bName: "直觉" },
+    { key: "TF", label: "决策方式", a: "T", aName: "思考", b: "F", bName: "情感" },
+    { key: "JP", label: "生活方式", a: "J", aName: "计划", b: "P", bName: "灵活" }
+  ];
+
+  // pole 表示“同意这句话”时偏向的那个字母。
+  // 每组 7 题，两个方向分别为 4/3 或 3/4；28 题合计 14 题偏 a、14 题偏 b。
+  const QUESTIONS = [
+    { dim: "EI", pole: "E", text: "和一群人待在一起，我通常会更有精神。" },
+    { dim: "SN", pole: "S", text: "学习新东西时，我喜欢先看到具体例子，再看整体概念。" },
+    { dim: "TF", pole: "T", text: "做决定时，我更看重这个选择在逻辑上是否说得通。" },
+    { dim: "JP", pole: "J", text: "出门旅行前，我喜欢先把行程和住宿都安排好。" },
+    { dim: "SN", pole: "N", text: "看到一件普通的小事，我常会想到它背后的含义。" },
+    { dim: "JP", pole: "P", text: "比起提前定好一切，我更喜欢保留临场发挥的空间。" },
+    { dim: "EI", pole: "I", text: "社交了一整天之后，我需要独处一会儿来恢复精力。" },
+    { dim: "TF", pole: "F", text: "做决定时，我会认真考虑它会给别人带来什么感受。" },
+    { dim: "TF", pole: "T", text: "听到一个观点，我第一反应是判断它有没有依据。" },
+    { dim: "JP", pole: "J", text: "我习惯提前完成任务，而不是拖到最后一刻。" },
+    { dim: "EI", pole: "E", text: "到了陌生场合，我愿意主动和别人搭话。" },
+    { dim: "SN", pole: "S", text: "别人跟我讲一件事，我通常更关心发生了什么和其中的细节。" },
+    { dim: "JP", pole: "P", text: "我常常同时开始好几件事，再挑此刻最想做的那件继续。" },
+    { dim: "EI", pole: "I", text: "比起多人聚会，我更喜欢一对一的深入交谈。" },
+    { dim: "SN", pole: "N", text: "听到一个新点子，我会先想象它能延伸出哪些可能。" },
+    { dim: "TF", pole: "F", text: "朋友难过时，我更倾向于先安慰对方，而不是马上讲道理。" },
+    { dim: "EI", pole: "E", text: "心里有事时，我更喜欢找个人聊聊。" },
+    { dim: "SN", pole: "S", text: "比起长远蓝图，我更关心下一步具体怎么做。" },
+    { dim: "TF", pole: "T", text: "别人提出一个新方案，我通常会先检查其中有没有漏洞。" },
+    { dim: "JP", pole: "J", text: "我的待办事项通常会有清楚的先后顺序。" },
+    { dim: "SN", pole: "N", text: "我经常在脑海里预演还没发生的事情。" },
+    { dim: "TF", pole: "F", text: "我很容易察觉到周围人的情绪变化。" },
+    { dim: "JP", pole: "P", text: "买东西时，我常常看到合适的就决定，而不是提前列好清单。" },
+    { dim: "EI", pole: "I", text: "在表达想法前，我习惯先在心里把话过一遍。" },
+    { dim: "JP", pole: "P", text: "面对一个开放的任务，我喜欢边做边找方向。" },
+    { dim: "EI", pole: "E", text: "如果连续几天没有和人见面，我会觉得有点闷。" },
+    { dim: "TF", pole: "T", text: "意见不一致时，我更在意谁的理由更站得住脚。" },
+    { dim: "SN", pole: "N", text: "比起沿用熟悉的方法，我更愿意换个角度试试。" }
+  ];
+
+  const OPTIONS = [
+    { label: "很不同意", value: -2 },
+    { label: "不太同意", value: -1 },
+    { label: "不确定", value: 0 },
+    { label: "比较同意", value: 1 },
+    { label: "很同意", value: 2 }
+  ];
+
+  const TYPE_PROFILES = {
+    ISTJ: {
+      name: "稳健的执行者",
+      description: "重视事实、秩序与承诺，做事有章法，习惯把答应的事一步步完成。你通常不张扬，却让人感到可靠。"
+    },
+    ISFJ: {
+      name: "温和的照顾者",
+      description: "细心而体贴，记得住别人的需要，也愿意在背后把日常琐事照顾好。你重视稳定的关系和实实在在的关心。"
+    },
+    INFJ: {
+      name: "深思的理想者",
+      description: "善于从细微处理解他人，也在意事情背后的意义。你愿意为长期认可的价值付出，内心丰富，却不轻易向人展开。"
+    },
+    INTJ: {
+      name: "独立的规划者",
+      description: "习惯从整体和长远看问题，喜欢先建立清晰的框架，再按自己的判断推进。你独立、克制，对含糊和低效格外敏感。"
+    },
+    ISTP: {
+      name: "冷静的实干者",
+      description: "遇事冷静，喜欢动手拆解问题，在真实情境里寻找最直接的解法。你需要足够的自由空间，反感繁琐的束缚。"
+    },
+    ISFP: {
+      name: "细腻的体验者",
+      description: "细腻而随和，重视当下的感受与自己的审美判断，更愿意用行动而不是说教表达在意。你不喜欢冲突，但在真正在意的事上很有主见。"
+    },
+    INFP: {
+      name: "安静的理想者",
+      description: "心里有一套认真的价值标准，重视真诚、想象与个人的可能性。你温和而不随波逐流，常在安静中整理自己的世界。"
+    },
+    INTP: {
+      name: "好奇的思考者",
+      description: "对“为什么”有持续的好奇，喜欢拆开概念、寻找内在逻辑，也享受在想法里自由探索。你可能不太在意外在秩序，却会对感兴趣的问题异常投入。"
+    },
+    ESTP: {
+      name: "敏捷的行动派",
+      description: "反应快，喜欢在真实场景里解决问题，行动往往先于犹豫。你擅长抓住眼前的机会，也需要新鲜感和足够的活动空间。"
+    },
+    ESFP: {
+      name: "热情的体验者",
+      description: "热情、直接，善于把气氛带活，也容易注意到身边人的情绪。你偏爱真实而生动的体验，不喜欢被过长的计划和规则困住。"
+    },
+    ENFP: {
+      name: "自由的探索者",
+      description: "对人和新想法都充满好奇，容易看到事物更多的可能性，也擅长把散落的点子连起来。你重视自由与真诚，兴趣来得快，转向也快。"
+    },
+    ENTP: {
+      name: "灵感的挑战者",
+      description: "思维活跃，喜欢挑战既有说法，在观点碰撞中把问题想得更远。你享受新鲜的可能性，但不太愿意被重复的细节拖住。"
+    },
+    ESTJ: {
+      name: "高效的组织者",
+      description: "目标明确，讲求效率与规则，擅长把混乱的局面整理成可执行的步骤。你愿意承担责任，也希望周围的人各司其职。"
+    },
+    ESFJ: {
+      name: "热心的协调者",
+      description: "热心、重视和谐，习惯留意每个人的感受，并主动把关系照顾周到。你在有明确角色和反馈的环境里最有能量，也容易因别人的情绪而牵挂。"
+    },
+    ENFJ: {
+      name: "温暖的引导者",
+      description: "善于理解人、凝聚人，常常愿意鼓励别人成为更好的自己。你重视共同目标与情感联结，行动有温度，也有一份推动事情的能量。"
+    },
+    ENTJ: {
+      name: "果断的推动者",
+      description: "目标清晰，擅长组织资源、做出决策并推动事情向前。你直接、讲效率，乐于承担大局，也会不自觉地期待别人同样果断。"
+    }
+  };
+
+  const DIMENSION_BY_KEY = Object.fromEntries(DIMENSIONS.map((dim) => [dim.key, dim]));
+  const ANSWER_VALUES = new Set(OPTIONS.map((option) => option.value));
+
+  const state = {
+    index: 0,
+    answers: Array(TOTAL).fill(null),
+    result: null
+  };
+
+  const introScreen = document.getElementById("introScreen");
+  const quizScreen = document.getElementById("quizScreen");
+  const resultScreen = document.getElementById("resultScreen");
+  const startBtn = document.getElementById("startBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const questionPanel = document.getElementById("questionPanel");
+  const questionText = document.getElementById("questionText");
+  const optionsEl = document.getElementById("options");
+  const answerHint = document.getElementById("answerHint");
+  const questionNumber = document.getElementById("questionNumber");
+  const answeredCount = document.getElementById("answeredCount");
+  const progressBar = document.getElementById("progressBar");
+  const progressFill = document.getElementById("progressFill");
+  const resultTitle = document.getElementById("resultTitle");
+  const resultLetters = document.getElementById("resultLetters");
+  const resultName = document.getElementById("resultName");
+  const resultCode = document.getElementById("resultCode");
+  const resultDesc = document.getElementById("resultDesc");
+  const tieAlert = document.getElementById("tieAlert");
+  const tieTitle = document.getElementById("tieTitle");
+  const tieText = document.getElementById("tieText");
+  const dimensionsList = document.getElementById("dimensionsList");
+  const methodDetails = document.getElementById("methodDetails");
+
+  const SCREENS = {
+    intro: introScreen,
+    quiz: quizScreen,
+    result: resultScreen
+  };
+
+  function showScreen(name) {
+    Object.keys(SCREENS).forEach((key) => {
+      SCREENS[key].hidden = key !== name;
+    });
+    document.body.dataset.screen = name;
+    window.scrollTo(0, 0);
+  }
+
+  function focusHeading(element) {
+    try {
+      element.focus({ preventScroll: true });
+    } catch (error) {
+      element.focus();
+    }
+  }
+
+  function renderQuestion(animate) {
+    const question = QUESTIONS[state.index];
+    const selected = state.answers[state.index];
+
+    questionText.textContent = question.text;
+    optionsEl.innerHTML = OPTIONS.map((option) => {
+      const checked = selected === option.value ? " checked" : "";
+      return '<label class="option">' +
+        '<input type="radio" name="answer" value="' + option.value + '"' + checked + '>' +
+        '<span class="option-dot" aria-hidden="true"></span>' +
+        '<span class="option-label">' + option.label + "</span>" +
+        "</label>";
+    }).join("");
+
+    updateQuestionChrome();
+
+    questionPanel.classList.remove("is-entering");
+    if (animate) {
+      // 触发重排，让每次翻页都重新播放一次轻微的进入动画。
+      void questionPanel.offsetWidth;
+      questionPanel.classList.add("is-entering");
+    }
+  }
+
+  function updateQuestionChrome() {
+    const selected = state.answers[state.index];
+    const answered = state.answers.filter((value) => value !== null).length;
+    const isLast = state.index === TOTAL - 1;
+
+    questionNumber.textContent = String(state.index + 1).padStart(2, "0");
+    answeredCount.textContent = "已完成 " + answered + " / " + TOTAL;
+    progressFill.style.width = ((answered / TOTAL) * 100) + "%";
+    progressBar.setAttribute("aria-valuenow", String(answered));
+    progressBar.setAttribute("aria-valuetext", "已完成 " + answered + " / " + TOTAL + " 题");
+
+    prevBtn.disabled = state.index === 0;
+    nextBtn.disabled = selected === null;
+    nextBtn.innerHTML = isLast
+      ? '查看结果 <span class="btn-arrow" aria-hidden="true">→</span>'
+      : '下一题 <span class="btn-arrow" aria-hidden="true">→</span>';
+
+    if (selected === null) {
+      answerHint.textContent = "请选择一个选项后继续";
+      answerHint.classList.remove("is-ready");
+    } else {
+      const chosen = OPTIONS.find((option) => option.value === selected);
+      answerHint.textContent = "已选择「" + chosen.label + "」";
+      answerHint.classList.add("is-ready");
+    }
+  }
+
+  function goToQuestion(index) {
+    if (index < 0 || index >= TOTAL) return;
+    state.index = index;
+    renderQuestion(true);
+    focusHeading(questionText);
+  }
+
+  function startTest() {
+    state.index = 0;
+    state.answers = Array(TOTAL).fill(null);
+    state.result = null;
+    methodDetails.open = false;
+    showScreen("quiz");
+    renderQuestion(true);
+    focusHeading(questionText);
+  }
+
+  function finishTest() {
+    const missing = state.answers.indexOf(null);
+    if (missing !== -1) {
+      goToQuestion(missing);
+      return;
+    }
+
+    state.result = calculateResult(state.answers);
+    renderResult(state.result);
+    showScreen("result");
+    focusHeading(resultTitle);
+  }
+
+  function calculateResult(answers) {
+    if (!Array.isArray(answers) || answers.length !== TOTAL) {
+      throw new Error("答案数量不正确");
+    }
+
+    const scores = Object.fromEntries(DIMENSIONS.map((dim) => [dim.key, 0]));
+
+    QUESTIONS.forEach((question, index) => {
+      const value = answers[index];
+      if (!ANSWER_VALUES.has(value)) {
+        throw new Error("第 " + (index + 1) + " 题尚未作答");
+      }
+      // 反向表述取负号，把它归到所倾向的那一侧。
+      scores[question.dim] += (question.pole === DIMENSION_BY_KEY[question.dim].a ? value : -value);
+    });
+
+    const dimensions = DIMENSIONS.map((dim) => {
+      const score = scores[dim.key];
+      const pctA = Math.round(50 + (score / MAX_DIM_SCORE) * 50);
+      const pctB = 100 - pctA;
+      const tie = score === 0;
+      const lead = tie ? dim.b : (score > 0 ? dim.a : dim.b);
+      const leadPct = Math.max(pctA, pctB);
+
+      return {
+        key: dim.key,
+        label: dim.label,
+        a: dim.a,
+        aName: dim.aName,
+        b: dim.b,
+        bName: dim.bName,
+        score: score,
+        pctA: pctA,
+        pctB: pctB,
+        lead: lead,
+        tie: tie,
+        near: leadPct <= NEAR_TIE_LIMIT
+      };
+    });
+
+    const code = dimensions.map((dim) => dim.lead).join("");
+    const profile = TYPE_PROFILES[code];
+
+    return {
+      code: code,
+      profile: profile,
+      dimensions: dimensions,
+      nearDimensions: dimensions.filter((dim) => dim.near),
+      tieDimensions: dimensions.filter((dim) => dim.tie)
+    };
+  }
+
+  function renderTieAlert(result) {
+    const near = result.nearDimensions;
+
+    if (near.length === 0) {
+      tieAlert.hidden = true;
+      tieTitle.textContent = "";
+      tieText.textContent = "";
+      return;
+    }
+
+    tieTitle.textContent = near.length + " 个维度比较接近";
+
+    const details = near.map((dim) => {
+      const tieNote = dim.tie ? "，完全持平，按规则暂取 " + dim.lead : "";
+      return dim.label + "（" + dim.a + " " + dim.pctA + "% / " + dim.b + " " + dim.pctB + "%" + tieNote + "）";
+    }).join("、");
+
+    tieText.textContent = details + "。这些维度上的偏好很轻微，结果可能随情境和状态变化，不必把它当成固定标签。";
+    tieAlert.hidden = false;
+  }
+
+  function renderDimensions(dimensions) {
+    dimensionsList.innerHTML = dimensions.map((dim) => {
+      const aIsLead = dim.tie || dim.lead === dim.a;
+      const bIsLead = dim.tie || dim.lead === dim.b;
+      const badge = dim.tie
+        ? '<span class="dim-badge">完全持平 · 暂取 ' + dim.lead + "</span>"
+        : (dim.near ? '<span class="dim-badge">接近平衡</span>' : "");
+      const ariaNote = dim.tie
+        ? "，完全持平，按规则暂取 " + dim.lead
+        : (dim.near ? "，接近平衡" : "");
+      const ariaLabel = dim.label + "：" + dim.a + " " + dim.aName + " " + dim.pctA + "%，" +
+        dim.b + " " + dim.bName + " " + dim.pctB + "%" + ariaNote;
+
+      return '<div class="dim-result' + (dim.tie ? " is-tie" : "") + '">' +
+        '<div class="dim-head">' +
+          "<h3>" + dim.label + "</h3>" +
+          badge +
+        "</div>" +
+        '<div class="dim-track" role="img" aria-label="' + ariaLabel + '">' +
+          '<span class="dim-seg' + (aIsLead ? " is-lead" : "") + '" style="width:' + dim.pctA + '%"></span>' +
+          '<span class="dim-seg' + (bIsLead ? " is-lead" : "") + '" style="width:' + dim.pctB + '%"></span>' +
+        "</div>" +
+        '<div class="dim-ends">' +
+          '<div class="dim-end' + (aIsLead ? " is-lead" : "") + '">' +
+            '<span class="dim-end-name"><b>' + dim.a + "</b> " + dim.aName + "</span>" +
+            "<strong>" + dim.pctA + "%</strong>" +
+          "</div>" +
+          '<div class="dim-end right' + (bIsLead ? " is-lead" : "") + '">' +
+            "<strong>" + dim.pctB + "%</strong>" +
+            '<span class="dim-end-name">' + dim.bName + " <b>" + dim.b + "</b></span>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderResult(result) {
+    resultLetters.textContent = result.code;
+    resultName.textContent = result.profile.name;
+    resultDesc.textContent = result.profile.description;
+    resultCode.textContent = result.dimensions.map((dim) => {
+      const letter = dim.lead;
+      const name = letter === dim.a ? dim.aName : dim.bName;
+      return letter + " " + name;
+    }).join(" · ");
+
+    renderTieAlert(result);
+    renderDimensions(result.dimensions);
+  }
+
+  startBtn.addEventListener("click", startTest);
+  restartBtn.addEventListener("click", startTest);
+
+  prevBtn.addEventListener("click", () => {
+    if (state.index > 0) goToQuestion(state.index - 1);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (state.answers[state.index] === null) return;
+
+    if (state.index < TOTAL - 1) {
+      goToQuestion(state.index + 1);
+    } else {
+      finishTest();
+    }
+  });
+
+  optionsEl.addEventListener("change", (event) => {
+    const input = event.target.closest('input[name="answer"]');
+    if (!input) return;
+
+    state.answers[state.index] = Number(input.value);
+    updateQuestionChrome();
+  });
+</script>
+</body>
+</html>
